@@ -1,7 +1,7 @@
 # UnigramPlusTiflocompMod
 
-Неофициальный форк дополнения **UnigramPlus** для скринридера [NVDA](https://www.nvaccess.org/),
-предназначенный для повышения доступности мессенджера **Unigram** (и Telegram в целом).
+Форк дополнения **UnigramPlusRussianMod** для скринридера [NVDA](https://www.nvaccess.org/),
+предназначенный для повышения доступности мессенджера **Unigram**.
 
 Дополнение является модификацией UnigramPlusRussianMod, которая, в свою очередь,
 основана на оригинальном UnigramPlus от Kostya Gladkiy.
@@ -23,14 +23,6 @@
    [Releases](../../releases).
 2. Откройте его — NVDA предложит установить дополнение.
 3. Перезапустите NVDA.
-
-## Совместимость
-
-| Параметр | Значение |
-|---|---|
-| Минимальная версия NVDA | 2021.2.0 |
-| Проверено на NVDA | 2026.3.2 |
-| Лицензия | GNU GPL v2 |
 
 ## Структура репозитория
 
@@ -54,9 +46,3 @@ unigramPlusTiflocompMod/     исходный код дополнения
 
 Распространяется на условиях **GNU General Public License v2**.
 Полный текст — в файле [`unigramPlusTiflocompMod/COPYING.txt`](unigramPlusTiflocompMod/COPYING.txt).
-
-## Благодарности
-
-* Kostya Gladkiy — автор оригинального UnigramPlus.
-* Igor — автор UnigramPlusRussianMod.
-* Сообщество NVDA за помощь и обратную связь.
