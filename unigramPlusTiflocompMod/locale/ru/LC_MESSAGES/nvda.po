@@ -1,0 +1,790 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-02 01:22+0300\n"
+"PO-Revision-Date: 2026-06-02 01:26+0300\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.9\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+
+#. Open UnigramPlusRussianMod settings dialog
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:51
+msgid "Открыть настройки UnigramPlusRussianMod."
+msgstr ""
+
+#. Call answer
+#. @script(description=_("Accept call"), gesture="kb:ALT+Y")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:57
+msgid "Принять звонок"
+msgstr ""
+
+#. End a call, decline call, or leave a voice chat
+#. @script(description=_("Press \"Decline call\" button  if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:70
+msgid ""
+"Нажать на кнопку \"Отклонить вызов\" во время входящего звонка, кнопку "
+"\"Завершить вызов\" в процессе разговора, или покинуть голосовой чат если он "
+"активен."
+msgstr ""
+
+#. "beforeName": _("Before chat name"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:99
+msgid "Перед названием чата"
+msgstr ""
+
+#. "afterName": _("After chat name"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:101
+msgid "После названия чата"
+msgstr ""
+
+#. "don'tVoice": _("Do not speak chat type")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:103
+msgid "Не произносить тип чата"
+msgstr ""
+
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:106
+msgid "сигнал"
+msgstr ""
+
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:107
+msgid "речь"
+msgstr ""
+
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:108
+msgid "не озвучивать"
+msgstr ""
+
+#. "none": _("Do not say at all"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:112
+msgid "Не проговаривать"
+msgstr ""
+
+#. "sent": _("Only in sent messages"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:114
+msgid "Только в отправленных сообщениях"
+msgstr ""
+
+#. "received": _("Only in received messages"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:116
+msgid "Только в полученных сообщениях"
+msgstr ""
+
+#. "all": _("In all messages")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:118
+msgid "Во всех сообщениях"
+msgstr ""
+
+#. "block": _("Do nothing"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:122
+msgid "Ничего не делать"
+msgstr ""
+
+#. "normal": _("Activate editing of last sent message"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:124
+msgid "Активировать редактирование последнего отправленного сообщения"
+msgstr ""
+
+#. "to_messages": _("Move focus to the last message in a chat"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:126
+msgid "Переместить фокус к последнему сообщению в чате"
+msgstr ""
+
+#. Chat type announce mode
+#. self.voiceTypeAfterChatName = settingsSizerHelper.addLabeledControl(_("Speak the type of chat in the chat list:")+".", wx.Choice, choices=[self.listVoiceTypeAfterChatName[item] for item in self.listVoiceTypeAfterChatName])
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:133
+msgid "Произносить тип чата в списке чатов:"
+msgstr ""
+
+#. Message sender announcement
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:136
+msgid "Произносить имя отправителя."
+msgstr ""
+
+#. _("Action when pressing the up arrow in the message edit field")+".", wx.Choice, choices=list(self.list_actions_when_pressing_up_arrow_in_text_field.values()))
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:141
+msgid "Действие при нажатии стрелки вверх в поле ввода сообщения"
+msgstr ""
+
+#. Announce the phrases "Administrator" and "Owner" on messages in communities
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:144
+msgid "Произносить \"Админ\" и \"Владелец\" в именах отправителей."
+msgstr ""
+
+#. добавляю свои галки
+#. выбор поведения при записи голосового
+#. self.recordingBehavior = settingsSizerHelper.addLabeledControl('Сигналы при записи голосового: ', wx.Choice, choices=[self.listRecordingBehavior[item] for item in self.listRecordingBehavior])
+#. self.recordingBehavior.SetStringSelection(self.listRecordingBehavior[conf.get("recordingBehavior")])
+#. сигнализировать на сообщениях со ссылкой
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:151
+msgid "Сигнализировать на сообщениях со ссылкой."
+msgstr ""
+
+#. сигнализировать на сообщениях с реакциями
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:154
+msgid "Сигнализировать на сообщениях с реакциями."
+msgstr ""
+
+#. звук при игнорировании сообщения
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:157
+msgid "Звук при игнорировании сообщения."
+msgstr ""
+
+#. скрывать истории
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:160
+msgid "скрыть Истории."
+msgstr ""
+
+#. Оставаться в папке чатов при нажатии Escape
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:163
+msgid "Оставаться в папке чатов при нажатии Escape."
+msgstr ""
+
+#. произносить Premium-аккаунт в списке чатов
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:166
+msgid "Произносить \"Premium-аккаунт\" в списке чатов."
+msgstr ""
+
+#. произносить  Верифицированный аккаунт в списке чатов
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:169
+msgid "Произносить \"Верифицированный аккаунт\" в списке чатов."
+msgstr ""
+
+#. произносить  Новая реакция в списке чатов
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:172
+msgid "Произносить \"Новая реакция\" в списке чатов."
+msgstr ""
+
+#. произносить "Без уведомлений" в списке чатов
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:175
+msgid "Произносить \"Без уведомлений\" в списке чатов."
+msgstr ""
+
+#. произносить хвост сообщения только по жесту
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:178
+msgid ""
+"Произносить время сообщения, количество просмотров и реакций только по жесту."
+msgstr ""
+
+#. произносить "изменено" в измененных сообщениях
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:181
+msgid "Произносить \"изменено\" в измененных сообщениях."
+msgstr ""
+
+#. Произносить число новых сообщений перед именем чата
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:184
+msgid "Произносить число новых сообщений перед названием чата."
+msgstr ""
+
+#. Произносить число упоминаний перед именем чата
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:187
+msgid "Произносить число упоминаний перед названием чата."
+msgstr ""
+
+#. Переставлять "Голосовое" в начало сообщения перед именем отправителя
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:190
+msgid "Произносить \"Голосовое\" перед именем отправителя."
+msgstr ""
+
+#. звук при достижении конца чата
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:193
+msgid "Звук при достижении конца чата: "
+msgstr ""
+
+#. звук при пересылке
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:196
+msgid "Звук при пересылке: "
+msgstr ""
+
+#. Processing messages containing links
+#. self.actionDescriptionForLinks = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Read description of URLs attached to messages")+"."))
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:200
+msgid "Читать описания ссылок прикреплённых к сообщениям"
+msgstr ""
+
+#. флажок не озвучивать запись голосовых
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:203
+msgid "Не озвучивать запись голосовых. "
+msgstr ""
+
+#. звук между сообщениями при непрерывном чтении
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:206
+msgid "Звук при непрерывном чтении."
+msgstr ""
+
+#. обработка объявления "Соединение"
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\GlobalPlugins\UnigramPlusRussianMod\__init__.py:209
+msgid "Способ объявления процесса соединения. "
+msgstr ""
+
+#. Arabic
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:14
+msgid "Арабский"
+msgstr ""
+
+#. Belarus
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:16
+msgid "Беларусский"
+msgstr ""
+
+#. Czech
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:18
+msgid "Чешский"
+msgstr ""
+
+#. English
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:20
+msgid "Английский"
+msgstr ""
+
+#. French
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:22
+msgid "Французский"
+msgstr ""
+
+#. Finnish
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:24
+msgid "Финский"
+msgstr ""
+
+#. Slovak
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:26
+msgid "Словацкий"
+msgstr ""
+
+#. Norwegian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:28
+msgid "Норвежский"
+msgstr ""
+
+#. German
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:30
+msgid "Немецкий"
+msgstr ""
+
+#. Italian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:32
+msgid "Итальянский"
+msgstr ""
+
+#. Persian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:34
+msgid "Персидский"
+msgstr ""
+
+#. Polish
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:36
+msgid "Польский"
+msgstr ""
+
+#. Portuguese
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:38
+msgid "Португальский"
+msgstr ""
+
+#. Russian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:40
+msgid "Русский"
+msgstr ""
+
+#. Spanish
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:42
+msgid "Испанский"
+msgstr ""
+
+#. Turkish
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:44
+msgid "Турецкий"
+msgstr ""
+
+#. Ukrainian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:46
+msgid "Украинский"
+msgstr ""
+
+#. Croatian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:48
+msgid "Хорватский"
+msgstr ""
+
+#. Serbian
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:50
+msgid "Сербский"
+msgstr ""
+
+#. Chinese (Traditional)
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\cnf.py:52
+msgid "Китайский (традиционный)"
+msgstr ""
+
+#. "Back": _("Back"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:70
+msgid "Назад"
+msgstr ""
+
+#. "Menu": _("Menu"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:72
+msgid "Меню"
+msgstr ""
+
+#. "Pin": _("Attach"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:74
+msgid "Прикрепить"
+msgstr ""
+
+#. "Edit": _("Edit"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:76
+msgid "Редактировать"
+msgstr ""
+
+#. "Photo": _("Photo"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:78
+msgid "Фото"
+msgstr ""
+
+#. "Image": _("Image"),
+#. elif obj.name == "Unigram.Entities.StoragePhoto": obj.name = _("Image")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:80
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1716
+msgid "Изображение"
+msgstr ""
+
+#. "InviteLink": _("Invite link"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:82
+msgid "Ссылка приглашение link"
+msgstr ""
+
+#. "FieldSeconds": _("Choose time"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:84
+msgid "Выберите время"
+msgstr ""
+
+#. "TitleField": _("Title field"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:86
+msgid "Поле заголовка"
+msgstr ""
+
+#. "\ue987": _("Go to next reaction"),
+#. Go to next reaction
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:91
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3148
+msgid "Перейти к следующей реакции"
+msgstr ""
+
+#. "\ue76e": _("Insert emojis"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:93
+msgid "Вставить эмодзи"
+msgstr ""
+
+#. "\ue10b": _("Done"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:95
+msgid "Готово"
+msgstr ""
+
+#. "\ue722": _("Next"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:97
+msgid "Далее"
+msgstr ""
+
+#. "\ue90c": _("Merge files"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:99
+msgid "Объединить файлы"
+msgstr ""
+
+#. "\ue721": _("Search"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:101
+msgid "Искать"
+msgstr ""
+
+#. "\ue74d": _("Delete"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:103
+msgid "Удалить"
+msgstr ""
+
+#. "\ue711": _("Close"),
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\data.py:105
+msgid "Закрыть"
+msgstr ""
+
+#. Add the sender to ignore list
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:350
+msgid "Добавить отправителя в игнор-лист. "
+msgstr ""
+
+#. utter message without smiles
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:385
+msgid "Озвучить текст сообщения без смайликов. "
+msgstr ""
+
+#. Utter message without latin fakes
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:404
+msgid "Озвучить текст сообщения без латинских подмен. "
+msgstr ""
+
+#. open sender profile
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:416
+msgid "Открыть профиль отправителя. "
+msgstr ""
+
+#. Go to forwarded message
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:472
+msgid "Перейти к оригиналу пересланного сообщения: "
+msgstr ""
+
+#. @script(description=_("Announce the original message, the message that was replied to"), gesture="kb:leftArrow")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:503
+msgid "Читать исходное сообщение, сообщение, на которое был дан ответ"
+msgstr ""
+
+#. @script(description=_("Edit message"), gesture="kb:backspace")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:527
+msgid "Редактировать сообщение"
+msgstr ""
+
+#. @script(description=_("Reply to message"), gestures=["kb:Enter", 'kb:NumpadEnter'])
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:532
+msgid "Ответить на сообщение"
+msgstr ""
+
+#. if options: options = _("Answer options") + ": " + options
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:959
+msgid "Параметры ответа"
+msgstr ""
+
+#. sender = _("You") + ". \r\n"
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1016
+msgid "Вы"
+msgstr ""
+
+#. obj.name = _("Not sent") + ". " + obj.name
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1028
+msgid "Не отправлено"
+msgstr ""
+
+#. _("Right answer") # This is necessary for this phrase to appear in the translation dictionary
+#. This is necessary for this phrase to appear in the translation dictionary
+#. return f'{_("Right answer")+": " if processing_of_answer_options_in_surveys else ""}{obj.name}, '
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1446
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1448
+msgid "Правильный ответ"
+msgstr ""
+
+#. if label.name == "\uea4b": obj.name = _("Editing")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1749
+msgid "Редактирование"
+msgstr ""
+
+#. elif label.name == "\uea4a": obj.name = _("Reply")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1751
+msgid "Ответ"
+msgstr ""
+
+#. if ":" in value: arr[index] = _("Duration")+": "+arr[index]
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1761
+msgid "Продолжительность"
+msgstr ""
+
+#. else: arr[index] = _("Size")+": "+arr[index]
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1763
+msgid "Размер"
+msgstr ""
+
+#. elif UIAid(obj, "Video") and obj.firstChild.name == "\ue963": obj.name = _("Enable video")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1780
+msgid "Включить видео"
+msgstr ""
+
+#. elif UIAid(obj, "Video") and obj.firstChild.name == "\ue964": obj.name = _("Disable video")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1782
+msgid "Выключить видео"
+msgstr ""
+
+#. Remove From ignore list
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:1992
+msgid "Удалить из игнор-листа"
+msgstr ""
+
+#. Say playback current time
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2030
+msgid "Озвучить текущее время воспроизведения: "
+msgstr ""
+
+#. The function of changing the playback speed of a voice message
+#. @script(description=_("Increase/decrease the playback speed of voice messages"), gesture="kb:ALT+S")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2040
+msgid "Увеличить или уменьшить скорость воспроизведения голосовых сообщений"
+msgstr ""
+
+#. Audio player close function
+#. @script(description=_("Close audio player"), gesture="kb:ALT+E")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2050
+msgid "Закрыть аудио плеер"
+msgstr ""
+
+#. Voice message pause function
+#. @script(description=_("Play/pause the voice message currently playing"), gesture="kb:ALT+P")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2085
+msgid ""
+"Приостановить или возобновить голосовое сообщение которое воспроизводится в "
+"данный момент"
+msgstr ""
+
+#. Go to chat list
+#. @script(description=_("Move focus to chat list"), gesture="kb:ALT+1")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2117
+msgid "Переместить фокус в список чатов"
+msgstr ""
+
+#. Go to the last message in the chat
+#. @script(description=_("Move focus to the last message in an open chat"), gesture="kb:ALT+2")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2180
+msgid "Переместить фокус к последнему сообщению в открытом чате"
+msgstr ""
+
+#. установка папки по умолчанию
+#. @script(description=_("Move focus to list of chat folders"), gesture="kb:SHIFT+ALT+4")
+#. ####
+#. @script(description=_("Move focus to list of chat folders"), gesture="kb:ALT+4")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2261
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2273
+msgid "Переместить фокус к списку папок"
+msgstr ""
+
+#. @script(description=_("Move focus to open profile"), gesture="kb:ALT+5")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2317
+msgid "Переместить фокус к открытому профилю"
+msgstr ""
+
+#. @script(description=_("Announce the name and status of an open chat"), gesture="kb:ALT+T")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2353
+msgid "Произнести название и статус открытого чата"
+msgstr ""
+
+#. Toggle the chat activity tracking mode
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2383
+msgid "Переключение режима отслеживания активности чата. "
+msgstr ""
+
+#. @script(description=_("Move focus to 'unread messages' label"), gesture="kb:ALT+3")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2391
+msgid "Переместить фокус к метке 'Непрочитанные сообщения'"
+msgstr ""
+
+#. Call if it's a contact, or enter a voice chat if it's a group
+#. @script(description=_("Call if it's a contact, or enter a voice chat if it's a group"), gesture="kb:shift+alt+C")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2410
+msgid "Позвонить если это контакт, или войти в голосовой чат если это группа"
+msgstr ""
+
+#. Make a video call if it's a contact
+#. @script(description=_("Press the video call button"), gesture="kb:shift+alt+V")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2420
+msgid "Нажать кнопку видео звонка"
+msgstr ""
+
+#. Function to open instant view
+#. @script(description=_("Press \"Instant view\" button, if it is included in the current message"), gesture="kb:ALT+Q")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2429
+msgid "Нажать кнопку \"Мгновенный просмотр\" если она есть в текущем сообщении"
+msgstr ""
+
+#. Mute/unmute the microphone
+#. @script(description=_("Press \"Mute/unmute microphone\" button"), gesture="kb:ALT+A")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2464
+msgid "Нажать кнопку \"Включить или выключить микрофон\""
+msgstr ""
+
+#. Turn off/on the camera
+#. @script(description=_("Press \"Enable/disable camera\" button"), gesture="kb:ALT+V")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2501
+msgid "Нажать кнопку \"Включить или выключить камеру\""
+msgstr ""
+
+#. Move the focus to the message input field. If the focus is already in this field, then move it to the last element that had focus before this field
+#. @script(description=_("Move the focus to the edit field. If the focus is already in the edit field, then after pressing the hotkey, it will move to where it was before"), gesture="kb:ALT+D")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2530
+msgid ""
+"Переместить фокус в поле редактирования. Если фокус уже находится в поле "
+"редактирования, тогда, после нажатия горячей клавиши, фокус переместится "
+"туда, где был прежде"
+msgstr ""
+
+#. Press the "Attach media" button
+#. @script(description=_("Press \"Attach file\" button"), gesture="kb:control+shift+A")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2552
+msgid "Нажать кнопку \"Прикрепить файл\""
+msgstr ""
+
+#. Press the "New Conversation" button
+#. @script(description=_("Press \"New conversation\" button"), gesture="kb:control+N")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2561
+msgid "Нажать кнопку \"Новая беседа\""
+msgstr ""
+
+#. Press the "More options" button in an open chat
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2569
+msgid "Нажать на кнопку \"Дополнительные параметры\":"
+msgstr ""
+
+#. Open settings
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2578
+msgid "Открыть настройки"
+msgstr ""
+
+#. Open navigation menu
+#. @script(description=_("Open navigation menu"), gesture="kb:ALT+M")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2603
+msgid "Открыть меню навигации"
+msgstr ""
+
+#. Function to open the profile of the current chat
+#. @script(description=_("Open current chat profile"), gesture="kb:ALT+SHIFT+P")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2618
+msgid "Открыть профиль текущего чата"
+msgstr ""
+
+#. Say which window we are in
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2670
+msgid "Озвучить в каком мы окне: "
+msgstr ""
+
+#. "Open with" menu item
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2747
+msgid "Открыть с помощью: "
+msgstr ""
+
+#. "Copy Image" menu item
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2752
+msgid "Копировать изображение в сообщении: "
+msgstr ""
+
+#. Toggle message header at the end
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2772
+msgid "Переключить озвучку заголовка в начале или в конце сообщения. "
+msgstr ""
+
+#. Go to pinned messages
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2783
+msgid "Открыть список закрепленных сообщений."
+msgstr ""
+
+#. @script(description=_("Switch to selection mode"), gesture="kb:control+space")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2844
+msgid "Переключение в режим выбора"
+msgstr ""
+
+#. @script(description=_("Forward message"), gesture="kb:ALT+F")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2852
+msgid "Переслать сообщение"
+msgstr ""
+
+#. @script(description=_("Mark a chat as read"), gesture="kb:ALT+shift+R")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2866
+msgid "Отметить чат как прочитанный"
+msgstr ""
+
+#. queueHandler.queueFunction(queueHandler.eventQueue, self.script_toChatList, None)
+#. @script(description=_("Save file as..."))
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2879
+msgid "Сохранить файл как..."
+msgstr ""
+
+#. @script(description=_("Pin a message or chat"))
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2885
+msgid "Закрепить сообщение или чат"
+msgstr ""
+
+#. Data copy function for broadcasting
+#. @script(description=_("Copy data for broadcasting to the clipboard"), gesture="kb:ALT+shift+L")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2961
+msgid "Скопировать данные для трансляции в буфер обмена"
+msgstr ""
+
+#. @script(description=_("Fast forward a voice message"), gesture="kb:control+ALT+rightArrow")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2993
+msgid "Перемотать голосовое сообщение вперёд"
+msgstr ""
+
+#. @script(description=_("Rewind voice message"), gesture="kb:control+ALT+leftArrow")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:2999
+msgid "Перемотать голосовое сообщение назад"
+msgstr ""
+
+#. Converting voice messages to text
+#. @script(description=_("Convert voice message to text"), gesture=None)
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3006
+msgid "Преобразовать голосовое сообщение в текст"
+msgstr ""
+
+#. @script(description=_("Enable automatic reading of new messages in the current chat"), gesture="kb:ALT+L")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3025
+msgid "Включить автоматическое чтение новых сообщений в текущем чате"
+msgstr ""
+
+#. Show gestures help
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3032
+msgid "Показать справку по жестам."
+msgstr ""
+
+#. TextWindow(text.strip(), _("List of shortcuts"), readOnly=True)
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3053
+msgid "Список сочетаний клавиш"
+msgstr ""
+
+#. @script(description=_("Go to the end"), gesture="kb:ALT+end")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3056
+msgid "Перейти в конец"
+msgstr ""
+
+#. Start continuous reading
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3064
+msgid "Непрерывное чтение. "
+msgstr ""
+
+#. Open message text, chat description or channel statistics in the separate  window
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3085
+msgid ""
+"Открыть текст сообщения, описание чата или статистику канала в текстовом "
+"окне: "
+msgstr ""
+
+#. Go to next mention
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3160
+msgid "Перейти к следующему упоминанию"
+msgstr ""
+
+#. Say message time,  views number and reactions
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3172
+msgid "Озвучка времени публикации сообщения и количества реакций"
+msgstr ""
+
+#. @script(description=_("Go to the list with search results"), gesture="kb:ALT+I")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3222
+msgid "Перейти к списку с результатами поиска"
+msgstr ""
+
+#. Toggle the auto-translation mode (only for Telegram premium)
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3245
+msgid "Переключение режима автоперевода (только  для Telegram premium)"
+msgstr ""
+
+#. @script(description=_("Go to the next search result"), gesture="kb:ALT+K")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3261
+msgid "Перейти к следующему результату поиска"
+msgstr ""
+
+#. @script(description=_("Go to the previous search result"), gesture="kb:ALT+J")
+#: c:\Users\Professional\AppData\Roaming\nvda\addons\unigramPlusRussianMod\appModules\unigram.py:3272
+msgid "Перейти к предыдущему результату поиска"
+msgstr ""

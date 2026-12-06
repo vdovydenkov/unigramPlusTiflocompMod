@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# UnigramPlusTiflocompMod — .gitignore
+# ---------------------------------------------------------------------------
+
+# --- Python / NVDA ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Виртуальные окружения ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Скомпилированные переводы ---
+# .mo собираются из .po через scons/make; в репозитории храним только .po.
+# Если хотите коммитить .mo — удалите или закомментируйте две строки ниже.
+*.mo
+!locale/**/*.mo
+
+# --- Собранные аддоны ---
+# Готовые сборки кладём в GitHub Releases, а не в историю git.
+# Если хотите хранить их в репозитории — закомментируйте строку ниже.
+*.nvda-addon
+
+# --- Временные файлы сборки NVDA ---
+output/
+*.nvda-addon.tmp
+
+# --- Редакторы и IDE ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# --- ОС ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- Логи и дампы ---
+*.log
+nvda.log
+*.dmp
+crash-*.txt
+
+# --- Личное / секреты ---
+*.pem
+*.key
+.env
+.env.*
+secrets.json

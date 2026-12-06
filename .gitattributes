@@ -1,0 +1,22 @@
+# Атрибуты для git: нормализация переводов строк и бинарные файлы.
+#
+# core.autocrlf = true (глобально), поэтому текстовые файлы хранятся в LF,
+# а в рабочей копии — CRLF.
+
+# Явно текстовые — всегда LF в репозитории
+*.py        text
+*.md        text
+*.html      text
+*.css       text
+*.ini       text
+*.txt       text
+*.po        text
+*.gitignore text
+
+# Бинарные — без преобразований
+*.wav       binary
+*.mo        binary
+*.nvda-addon binary
+*.png       binary
+*.jpg       binary
+*.ico       binary
