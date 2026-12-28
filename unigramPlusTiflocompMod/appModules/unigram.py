@@ -9,6 +9,11 @@ from time import sleep
 import winsound
 import addonHandler
 import api
+import braille
+import braille.input
+import vision
+import inputCore
+from utils.security import isRunningOnSecureDesktop
 import appModuleHandler
 from controlTypes import Role, State
 import editableText
@@ -28,6 +33,8 @@ from speech import (
 	sayAll,
 	Spri
 )
+from speech import speak
+from speech.commands import CallbackCommand
 import synthDriverHandler
 from tones import beep
 import textInfos
@@ -376,16 +383,61 @@ class TopicNameInFavoritesWhenGrouppedByTopics(ListItem):
 		return self.children[1].name
 
 
+def getInstantViewList(obj):
+	"""Return the owning Instant View list, tolerating bounded layout wrappers."""
+	try:
+		if obj.role != Role.LISTITEM:
+			return None
+		host = obj.parent
+		if not host or host.role != Role.LIST or not UIAid(host, 'ScrollingHost'):
+			return None
+		ancestor = host.parent
+		for unused in range(6):
+			if not ancestor:
+				return None
+			if ancestor.role == Role.TABCONTROL and UIAid(ancestor, 'Navigation'):
+				return host
+			ancestor = ancestor.parent
+	except Exception:
+		# UIA objects may disappear while focus is changing.
+		pass
+	return None
+
+
 class EmptyNameOfListItem(ListItem):
 	def _get_name(self):
-		if UIAid(self.parent.parent.firstChild, 'TabListView'):
-			# абзац в Телеграфе с пустым именем, берем имя из ребенка
-			if self.childCount==1:
-				return self.firstChild.name
-			elif self.childCount==2:
-				return self.lastChild.name
-		else:
-			return super()._get_name()
+		nativeName = super()._get_name()
+		if nativeName:
+			return nativeName
+		try:
+			if getInstantViewList(self) is None:
+				return nativeName
+			# RichTextBlock already includes its inline links: do not read them twice.
+			# Nested list wrappers can contain several separate text blocks.
+			first = self.firstChild
+			pending = [(first, 0)] if first else []
+			parts = []
+			labels = []
+			visited = 0
+			while pending and visited < 128:
+				node, depth = pending.pop()
+				visited += 1
+				sibling = node.next
+				if sibling:
+					pending.append((sibling, depth))
+				text = node.name
+				if node.role == Role.STATICTEXT and text and text.strip():
+					parts.append(text.strip())
+					continue
+				child = node.firstChild if depth < 8 else None
+				if child:
+					pending.append((child, depth + 1))
+				elif text and text.strip():
+					labels.append(text.strip())
+			return '\n'.join(parts or labels) or nativeName
+		except Exception:
+			# A disappearing/recycled UIA object must not break focus announcements.
+			return nativeName
 
 
 class MediaButton(UIA):
@@ -1196,6 +1248,11 @@ class AppModule(appModuleHandler.AppModule):
 	scrollMessages=False
 	timeStamp=None
 	continuousChatReading=False
+	_articleReading = None
+	_articleMoveTimer = None
+	_readingSession = None
+	_readingInputRegistered = False
+	_readingStoppedOnEscape = False
 	applicationsKeyPressed = False
 	messageTailString=""
 	lastEnteredChat=None
@@ -1231,8 +1288,26 @@ class AppModule(appModuleHandler.AppModule):
 		if conf.get("automatically announce new messages") and not Chat_update.active: Chat_update.restore(self)
 		if conf.get("automatically announce activity in chats") and not Title_change_tracking.active: Title_change_tracking.restore(self.cache)
 		self.app_version = self.productVersion
+		if not globalVars.appArgs.secure and not isRunningOnSecureDesktop():
+			try:
+				inputCore.decide_executeGesture.register(self._observeReadingGesture)
+				self._readingInputRegistered = True
+			except Exception:
+				# Do not enable automatic input without a working cancellation observer.
+				try:
+					inputCore.decide_executeGesture.unregister(self._observeReadingGesture)
+				except Exception:
+					pass
+				log.debugWarning('UnigramPlus: reading input observer unavailable', exc_info=True)
 
 	def terminate(self):
+		self._stopContinuousReading()
+		if self._readingInputRegistered:
+			self._readingInputRegistered = False
+			try:
+				inputCore.decide_executeGesture.unregister(self._observeReadingGesture)
+			except Exception:
+				log.debugWarning('UnigramPlus: reading input observer cleanup failed', exc_info=True)
 		synthDriverHandler.synthDoneSpeaking.unregister(self.readNextMessage)
 		# останавливаем фоновые таймеры, иначе они продолжат тикать после закрытия Unigram
 		Chat_update.stop()
@@ -1240,21 +1315,149 @@ class AppModule(appModuleHandler.AppModule):
 		self._recognitionToken = getattr(self, '_recognitionToken', 0) + 1
 		super().terminate()
 
-	def readNextMessage(self):
+	def event_appModule_loseFocus(self):
+		self._stopContinuousReading()
+
+	def _stopContinuousReading(self, fromInput=False):
+		# Also called on the input thread: invalidate ownership before any queued work.
+		self._readingSession = None
+		self._articleReading = None
+		self.continuousChatReading = False
+		timer = self._articleMoveTimer
+		self._articleMoveTimer = None
+		if timer is not None:
+			if fromInput:
+				queueHandler.queueFunction(queueHandler.eventQueue, self._articleStopTimer, timer)
+			else:
+				self._articleStopTimer(timer)
+
+	def _articleStopTimer(self, timer):
+		try:
+			timer.Stop()
+		except Exception:
+			log.debugWarning('UnigramPlus: reading timer cleanup failed', exc_info=True)
+
+	def _observeReadingGesture(self, gesture):
+		"""Observe user input; never consume or reroute it, even on failure."""
+		try:
+			if self._readingSession is not None:
+				self._stopContinuousReading(fromInput=True)
+				# Preserve only this Escape script's stop-without-leaving behavior.
+				self._readingStoppedOnEscape = gesture if 'kb:escape' in gesture.normalizedIdentifiers else False
+		except Exception:
+			log.debugWarning('UnigramPlus: reading cancellation failed', exc_info=True)
+		return True
+
+	def readNextMessage(self, synth=None):
 		# ВАЖНО: этот метод вызывается из фонового потока синтезатора (synthDoneSpeaking),
 		# поэтому обращаться к UIA и посылать жесты прямо отсюда нельзя — это приводило
 		# к зависаниям и гонкам. Переносим всю работу в поток событий NVDA.
-		if not self.continuousChatReading:
+		if not self.continuousChatReading or self._articleReading is not None:
 			return
-		queueHandler.queueFunction(queueHandler.eventQueue, self._readNextMessageNow)
+		queueHandler.queueFunction(queueHandler.eventQueue, self._readNextMessageNow, self._readingSession, synth)
 
-	def _readNextMessageNow(self):
+	def _articleSpeak(self, state, obj):
+		state['row'] = obj
+		state['phase'] = 'speaking'
+		state['paragraph'] = object()
+		paragraph = state['paragraph']
+		try:
+			state['text'] = obj.name or ''
+			cancelSpeech()
+			if self._articleIsCurrent(state):
+				speak([state['text'], CallbackCommand(
+					lambda: self._articleSpeechDone(state, paragraph), name='Instant View paragraph end')])
+		except Exception:
+			if self._articleReading is state:
+				self._stopContinuousReading()
+			log.debugWarning('UnigramPlus: paragraph speech failed', exc_info=True)
+
+	def _articleIsCurrent(self, state, row=None):
+		if self._articleReading is not state:
+			return False
+		try:
+			row = state['row'] if row is None else row
+			focus = api.getFocusObject()
+			if (self.continuousChatReading and self._readingSession is state['session']
+				and not globalVars.appArgs.secure and not isRunningOnSecureDesktop()
+				and synthDriverHandler.getSynth() is state['synth']
+				and focus == row and focus.appModule is self
+				and getInstantViewList(focus) == state['list']
+				and (row != state['row'] or (focus.name or '') == state['text'])
+				and self._articleReading is state and self._readingSession is state['session']):
+				return True
+		except Exception:
+			pass
+		if self._articleReading is state:
+			self._stopContinuousReading()
+		return False
+
+	def _articleSpeechDone(self, state, paragraph):
+		if not self.continuousChatReading or self._articleReading is not state or state['paragraph'] is not paragraph or state['phase'] != 'speaking':
+			return
+		if not self._articleIsCurrent(state):
+			return
+		state['phase'] = 'queued'
+		try:
+			queueHandler.queueFunction(queueHandler.eventQueue, self._articleAdvance, state, paragraph)
+		except Exception:
+			if self._articleReading is state:
+				self._stopContinuousReading()
+
+	def _articleAdvance(self, state, paragraph):
+		if not self.continuousChatReading or self._articleReading is not state or state['paragraph'] is not paragraph or state['phase'] != 'queued':
+			return
+		if not self._articleIsCurrent(state):
+			return
+		state['phase'] = 'moving'
+		try:
+			# Waiting for focus is not speech completion. Do not cancel on old synth events.
+			self._articleMoveTimer = core.callLater(2000, self._articleMovementTimedOut, state, paragraph)
+			if self._articleIsCurrent(state):
+				send('DownArrow')
+		except Exception:
+			if self._articleReading is state:
+				self._stopContinuousReading()
+			log.debugWarning('UnigramPlus: paragraph navigation failed', exc_info=True)
+
+	def _articleMovementTimedOut(self, state, paragraph):
+		if self._articleReading is state and state['paragraph'] is paragraph and state['phase'] == 'moving':
+			self._stopContinuousReading()
+
+	def _articleFocus(self, obj):
+		state = self._articleReading
+		if state is None or not self._articleIsCurrent(state, obj):
+			return False
+		if obj == state['row']:
+			return True  # Duplicate event, not a new paragraph or an acknowledgement.
+		if state['phase'] != 'moving':
+			self._stopContinuousReading()
+			return False
+		timer = self._articleMoveTimer
+		self._articleMoveTimer = None
+		if timer is not None:
+			self._articleStopTimer(timer)
+		self._articleSpeak(state, obj)
+		return self._articleReading is state
+
+	def _isContinuousReadingFocus(self, obj):
+		"""Preserve the original chat start targets, excluding editors."""
+		try:
+			if obj.appModule is not self or obj.role == Role.EDITABLETEXT:
+				return False
+			return UIAid(obj, 'Message_item') or UIAid(getattr(obj.parent, 'parent', None), 'Messages')
+		except Exception:
+			return False
+
+	def _readNextMessageNow(self, session=None, synth=None):
 		"""Выполняется уже в потоке событий NVDA."""
-		if not self.continuousChatReading:
+		if not self.continuousChatReading or session is None or session is not self._readingSession or self._articleReading is not None:
 			return
 		try:
+			if synth is not None and synth is not synthDriverHandler.getSynth():
+				return
 			f = api.getFocusObject()
-			if f.appModule.appName != 'telegram' or self.reachedEndOfChat:
+			if f.appModule is not self or f.role == Role.EDITABLETEXT or self.reachedEndOfChat:
 				# значит мы не в окне юниграма или достигли конца чата
 				self.continuousChatReading = False
 				return
@@ -1888,6 +2091,12 @@ class AppModule(appModuleHandler.AppModule):
 
 	def event_gainFocusMain(self, obj: NVDAObject, nextHandler):
 		"""Основной код обработки события gainFocus"""
+		if self._articleFocus(obj):
+			# Preserve NVDAObject.event_gainFocus's non-speech notifications.
+			braille.handler.handleGainFocus(obj)
+			braille.input.handler.handleGainFocus(obj)
+			vision.handler.handleGainFocus(obj)
+			return
 		global lastMessageFocus, muteMessage, chatWasJustEntered, chatToSetFocus, messageWasJustForwarded, forwardingCanceled, accountWasJustSwitched
 		if self.isSkipName:
 			cancelSpeech()
@@ -1914,7 +2123,7 @@ class AppModule(appModuleHandler.AppModule):
 				beep(77,20)
 			return
 		if self.continuousChatReading:
-			# в режиме непрерывного чтения обновился фокус, значит стрелка вниз была послана не в конце чата
+			# Legacy chat acknowledgement; Instant View has its own owned speech callback.
 			self.reachedEndOfChat=False
 			if conf.get('soundAtContinuousReading'):
 				play('nextMessage.wav')
@@ -3509,9 +3718,10 @@ class AppModule(appModuleHandler.AppModule):
 			# в процессе автоматического скроллинга сообщений останавливаем скроллинг, но из чата не выходим
 			self.scrollMessages=False
 			return
-		if self.continuousChatReading:
+		if self.continuousChatReading or self._readingStoppedOnEscape is gesture:
 			# в режиме непрерывного чтения чата только отключаем режим, а из чата не выходим
-			self.continuousChatReading=False
+			self._readingStoppedOnEscape = False
+			self._stopContinuousReading()
 			return
 		obj=api.getFocusObject()
 		nav=api.getNavigatorObject()
@@ -3685,18 +3895,28 @@ class AppModule(appModuleHandler.AppModule):
 	# Start continuous reading
 	@script(description=_("Непрерывное чтение. "), gestures=['kb(desktop):NVDA+downArrow', 'kb(laptop):NVDA+A'])
 	def script_startContinuousReading(self, gesture):
+		self._stopContinuousReading()
+		self._readingStoppedOnEscape = False
+		if not self._readingInputRegistered:
+			sayAll.SayAllHandler.readText(sayAll.CURSOR.CARET, startedFromScript=True)
+			return
 		f=api.getFocusObject()
-		d = UIAid(f, 'Message_item') or UIAid(f.parent.parent, 'Messages')
-		if not d:
-			# значит стоим не на сообщении, проверяем насчет статьи в Телеграфе
-			try:
-				d = f.role==Role.LISTITEM and f.parent.parent and f.parent.parent.role==Role.TABCONTROL and UIAid(f.parent.parent, "Navigation") and UIAid(f.parent, "ScrollingHost")
-			except:
-				d=None
+		articleList = getInstantViewList(f)
+		if articleList is not None and f.appModule is self:
+			self._readingSession = object()
+			self.continuousChatReading = True
+			self._articleReading = state = {
+				'list': articleList, 'session': self._readingSession, 'synth': synthDriverHandler.getSynth()}
+			self._articleSpeak(state, f)
+			return
+		d = self._isContinuousReadingFocus(f)
 		if d:
 			# стартуем непрерывное чтение
+			self._readingSession = session = object()
 			send('UpArrow')
 			sleep(0.1)
+			if self._readingSession is not session or not self._isContinuousReadingFocus(api.getFocusObject()):
+				return
 			self.continuousChatReading=True
 			send('DownArrow')
 		else:
